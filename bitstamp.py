@@ -20,7 +20,15 @@ def ao_fechar(ws, close_status_code, close_msg):
 
 def ao_receber_mensagem(ws, mensagem):
     mensagem = json.loads(mensagem)
-    print(mensagem["data"]["price"])
+    price = mensagem["data"]["price"]
+    print(price)
+
+    if price > 80000:
+        vender()
+    elif price < 60000:
+        comprar()
+    else:
+        print("aguardando momento ideal")
 
 def erro(ws, erro):
     print(erro)
