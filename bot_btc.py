@@ -1,7 +1,22 @@
 import ssl
 import websocket
 import json
+import bitstamp.client
+import credenciais
 
+def cliente():
+    return bitstamp.client.Trading(
+    username = credenciais.USERNAME, key = credenciais.KEY, secret = credenciais
+    )
+
+def comprar():
+    trading_client = client()
+    trading_client.buy_market_order(quantidade)
+
+
+def vender():
+    trading_client = client()
+    trading_client.sell_market_order(quantidade)
 
 def ao_abrir(ws):
     print("conexao aberta")
